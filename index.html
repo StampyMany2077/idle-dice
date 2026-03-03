@@ -7,59 +7,52 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="game">
+    <header class="topbar">
       <h1>🎲 Idle Dice</h1>
-      <p class="subtitle">Roll your way to absurdly large numbers.</p>
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
 
-      <section class="stats card">
-        <h2>Stats</h2>
-        <p><strong>Coins:</strong> <span id="coins">0</span></p>
-        <p><strong>Total Rolls:</strong> <span id="rolls">0</span></p>
-        <p><strong>Best Roll:</strong> <span id="best-roll">0</span></p>
-        <p><strong>Auto-roll speed:</strong> every <span id="interval">2.00</span>s</p>
-      </section>
+    <nav id="menu" class="menu hidden" aria-label="Main menu">
+      <button data-view="main" class="nav-btn active">Main</button>
+      <button data-view="upgrades" class="nav-btn">Upgrades</button>
+      <button data-view="stats" class="nav-btn">Stats</button>
+    </nav>
 
-      <section class="controls card">
-        <h2>Actions</h2>
+    <main class="game">
+      <section id="view-main" class="card view active">
+        <h2>Roll</h2>
+        <p class="subtitle">Roll a d6 and earn coins.</p>
+
+        <div id="dice" class="dice" aria-label="Dice face">
+          <span class="pip p1"></span>
+          <span class="pip p2"></span>
+          <span class="pip p3"></span>
+          <span class="pip p4"></span>
+          <span class="pip p5"></span>
+          <span class="pip p6"></span>
+          <span class="pip p7"></span>
+        </div>
+
         <button id="roll-btn">Roll Die (R)</button>
         <p id="last-roll">Last roll: -</p>
+        <p><strong>Coins:</strong> <span id="coins">0</span></p>
       </section>
 
-      <section class="shop card">
-        <h2>Shop</h2>
-        <div class="shop-item">
-          <div>
-            <h3>Die Upgrade</h3>
-            <p>Increase die sides by +1.</p>
-          </div>
-          <button id="buy-sides">Buy (<span id="sides-cost">25</span>)</button>
-        </div>
-        <div class="shop-item">
-          <div>
-            <h3>Auto Roller</h3>
-            <p>Each level rolls once automatically every interval.</p>
-          </div>
-          <button id="buy-auto">Buy (<span id="auto-cost">50</span>)</button>
-        </div>
-        <div class="shop-item">
-          <div>
-            <h3>Faster Gears</h3>
-            <p>Reduce auto-roll interval by 10% (min 0.25s).</p>
-          </div>
-          <button id="buy-speed">Buy (<span id="speed-cost">100</span>)</button>
-        </div>
-        <p class="meta">
-          Die: d<span id="die-sides">6</span> | Auto rollers: <span id="auto-level">0</span>
-        </p>
+      <section id="view-upgrades" class="card view">
+        <h2>Upgrades (15)</h2>
+        <p class="subtitle">No die-side upgrades; boost income instead.</p>
+        <div id="upgrade-list" class="upgrade-list"></div>
       </section>
 
-      <section class="tips card">
-        <h2>Tips</h2>
-        <ul>
-          <li>Manual rolls grant coin equal to the die result.</li>
-          <li>Auto rollers trigger the same reward while you chill.</li>
-          <li>Your progress is saved automatically in this browser.</li>
-        </ul>
+      <section id="view-stats" class="card view">
+        <h2>Stats</h2>
+        <p><strong>Total Rolls:</strong> <span id="rolls">0</span></p>
+        <p><strong>Best Roll:</strong> <span id="best-roll">0</span></p>
+        <p><strong>Total Upgrade Levels:</strong> <span id="upgrade-levels">0</span></p>
+        <p><strong>Income Multiplier:</strong> x<span id="multiplier">1.00</span></p>
+        <p><strong>Auto-roll speed:</strong> every <span id="interval">2.00</span>s</p>
       </section>
     </main>
 

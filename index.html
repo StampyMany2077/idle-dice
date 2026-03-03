@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idle Dice</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>🎲 Idle Dice</h1>
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav id="menu" class="menu hidden" aria-label="Main menu">
+      <button data-view="main" class="nav-btn active">Main</button>
+      <button data-view="upgrades" class="nav-btn">Upgrades</button>
+      <button data-view="stats" class="nav-btn">Stats</button>
+    </nav>
+
+    <main class="game">
+      <section id="view-main" class="card view active">
+        <h2>Roll</h2>
+        <p class="subtitle">Roll a d6 and earn coins.</p>
+
+        <div id="dice" class="dice" aria-label="Dice face">
+          <span class="pip p1"></span>
+          <span class="pip p2"></span>
+          <span class="pip p3"></span>
+          <span class="pip p4"></span>
+          <span class="pip p5"></span>
+          <span class="pip p6"></span>
+          <span class="pip p7"></span>
+        </div>
+
+        <button id="roll-btn">Roll Die (R)</button>
+        <p id="last-roll">Last roll: -</p>
+        <p><strong>Coins:</strong> <span id="coins">0</span></p>
+      </section>
+
+      <section id="view-upgrades" class="card view">
+        <h2>Upgrades (15)</h2>
+        <p class="subtitle">No die-side upgrades; boost income instead.</p>
+        <div id="upgrade-list" class="upgrade-list"></div>
+      </section>
+
+      <section id="view-stats" class="card view">
+        <h2>Stats</h2>
+        <p><strong>Total Rolls:</strong> <span id="rolls">0</span></p>
+        <p><strong>Best Roll:</strong> <span id="best-roll">0</span></p>
+        <p><strong>Total Upgrade Levels:</strong> <span id="upgrade-levels">0</span></p>
+        <p><strong>Income Multiplier:</strong> x<span id="multiplier">1.00</span></p>
+        <p><strong>Auto-roll speed:</strong> every <span id="interval">2.00</span>s</p>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
